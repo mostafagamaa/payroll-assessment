@@ -54,6 +54,8 @@ internal sealed class GlobalExceptionHandler(
         };
     }
 
-    private static string ToCamelCase(string propertyName) =>
-        string.IsNullOrEmpty(propertyName) ? propertyName : char.ToLowerInvariant(propertyName[0]) + propertyName[1..];
+    /// <summary>"Allowances[0].Amount" becomes "allowances[0].amount" so clients can match JSON field names.</summary>
+    private static string ToCamelCase(string propertyPath) =>
+        string.Join('.', propertyPath.Split('.').Select(segment =>
+            segment.Length == 0 ? segment : char.ToLowerInvariant(segment[0]) + segment[1..]));
 }
