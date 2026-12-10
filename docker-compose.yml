@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/Payroll.Api/Dockerfile
+    environment:
+      ConnectionStrings__PayrollDb: ${PAYROLL_DB_CONNECTION}
+      Jwt__SigningKey: ${JWT_SIGNING_KEY}
+      Seed__DemoPassword: ${SEED_DEMO_PASSWORD}
+      Database__InitializeOnStartup: "true"
+    ports:
+      - "5287:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  client:
+    build: ./client
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
