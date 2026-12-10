@@ -9,9 +9,22 @@ import { FieldError } from '../../shared/field-error';
   selector: 'app-login',
   imports: [ReactiveFormsModule, FieldError],
   template: `
-    <section class="page page-login">
-      <form class="card" [formGroup]="form" (ngSubmit)="login()" novalidate>
-        <h1>Sign in</h1>
+    <section class="login">
+      <div class="login-art">
+        <p class="overline">Payroll ledger</p>
+        <div>
+          <h1>Every salary,<br /><em>accounted for.</em></h1>
+          <p>Keep employee records and issue monthly payslips from one register.</p>
+        </div>
+        <p class="overline">Employee management · Payroll</p>
+      </div>
+
+      <div class="login-panel">
+      <form class="login-form" [formGroup]="form" (ngSubmit)="login()" novalidate>
+        <div>
+          <p class="overline">Welcome back</p>
+          <h2>Sign in</h2>
+        </div>
         @if (errorMessage(); as message) {
           <div class="alert alert-error" role="alert">{{ message }}</div>
         }
@@ -25,8 +38,9 @@ import { FieldError } from '../../shared/field-error';
           <input type="password" formControlName="password" autocomplete="current-password" />
           <app-field-error [control]="form.controls.password" />
         </label>
-        <button type="submit" class="btn btn-primary" [disabled]="busy()">Sign in</button>
+        <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
       </form>
+      </div>
     </section>
   `,
 })

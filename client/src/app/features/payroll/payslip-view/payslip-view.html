@@ -1,41 +1,54 @@
 <section class="page page-narrow">
+  @if (auth.isHr()) {
+    <a class="back-link" routerLink="/employees">← All employees</a>
+  }
+
   <header class="page-header">
-    <h1>Payslip</h1>
+    <div>
+      <p class="overline">Payroll</p>
+      <h1>Payslip</h1>
+    </div>
     <label class="field field-inline">
-      <span>Month</span>
-      <input type="month" [formControl]="month" />
+      <span>Pay period</span>
+      <input type="month" class="figure" [formControl]="month" />
     </label>
   </header>
 
-  @if (auth.isHr()) {
-    <a routerLink="/employees">← Back to employees</a>
-  }
-
   @if (errorMessage(); as message) {
-    <div class="alert alert-error" role="alert">{{ message }}</div>
+    <div class="alert" role="alert">{{ message }}</div>
   } @else if (payslip(); as slip) {
-    <article class="card payslip" [class.is-loading]="loading()">
-      <header>
+    <article class="slip" [class.is-loading]="loading()">
+      <div class="stamp" aria-hidden="true">Issued<br />{{ slip.month }}</div>
+
+      <header class="slip-head">
+        <p class="overline">Pay period {{ slip.month }} · No. {{ slip.employeeId }}</p>
         <h2>{{ slip.employeeName }}</h2>
-        <p class="muted">{{ slip.jobTitle }} · {{ slip.department }} · {{ slip.month }}</p>
+        <p class="muted">{{ slip.jobTitle }} — {{ slip.department }}</p>
       </header>
 
-      <table>
-        <tbody>
-          <tr><td>Base salary</td><td class="numeric">{{ slip.baseSalary | number: '1.2-2' }}</td></tr>
-          @for (line of slip.allowances; track line.name) {
-            <tr><td>+ {{ line.name }}</td><td class="numeric">{{ line.amount | number: '1.2-2' }}</td></tr>
-          }
-          <tr class="subtotal"><td>Gross salary</td><td class="numeric">{{ slip.grossSalary | number: '1.2-2' }}</td></tr>
-          @for (line of slip.deductions; track line.name) {
-            <tr><td>− {{ line.name }}</td><td class="numeric">{{ line.amount | number: '1.2-2' }}</td></tr>
-          }
-          <tr class="subtotal"><td>Total deductions</td><td class="numeric">{{ slip.totalDeductions | number: '1.2-2' }}</td></tr>
-          <tr class="total"><td>Net salary</td><td class="numeric">{{ slip.netSalary | number: '1.2-2' }}</td></tr>
-        </tbody>
-      </table>
+      <section class="slip-section">
+        <h3>Earnings</h3>
+        <div class="line"><span>Base salary</span><span class="leader"></span><span class="amount">{{ slip.baseSalary | number: '1.2-2' }}</span></div>
+        @for (line of slip.allowances; track line.name) {
+          <div class="line"><span>{{ line.name }}</span><span class="leader"></span><span class="amount">{{ line.amount | number: '1.2-2' }}</span></div>
+        }
+        <div class="line line--subtotal"><span>Gross pay</span><span class="leader"></span><span class="amount">{{ slip.grossSalary | number: '1.2-2' }}</span></div>
+      </section>
+
+      <section class="slip-section">
+        <h3>Deductions</h3>
+        @for (line of slip.deductions; track line.name) {
+          <div class="line line--minus"><span>{{ line.name }}</span><span class="leader"></span><span class="amount">{{ line.amount | number: '1.2-2' }}</span></div>
+        }
+        <div class="line line--subtotal line--minus"><span>Total deductions</span><span class="leader"></span><span class="amount">{{ slip.totalDeductions | number: '1.2-2' }}</span></div>
+      </section>
+
+      <div class="net">
+        <span>Net pay</span>
+        <strong>{{ slip.netSalary | number: '1.2-2' }}</strong>
+      </div>
     </article>
   } @else if (loading()) {
-    <p>Calculating…</p>
+    <p class="muted">Calculating…</p>
   }
 </section>

@@ -1,87 +1,105 @@
 <section class="page page-narrow">
+  <a class="back-link" routerLink="/employees">← All employees</a>
+
   <header class="page-header">
-    <h1>{{ isEdit ? 'Edit employee' : 'New employee' }}</h1>
+    <div>
+      <p class="overline">Directory · {{ isEdit ? 'Record #' + id() : 'New record' }}</p>
+      <h1>{{ isEdit ? 'Edit employee' : 'Add employee' }}</h1>
+    </div>
   </header>
 
   @for (message of errorMessages(); track message) {
-    <div class="alert alert-error" role="alert">{{ message }}</div>
+    <div class="alert" role="alert">{{ message }}</div>
   }
 
-  <form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
-    <div class="form-grid">
-      <label class="field">
-        <span>Full name</span>
-        <input formControlName="fullName" maxlength="100" />
-        <app-field-error [control]="form.controls.fullName" />
-      </label>
+  <form class="sheet" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="form-section">
+      <h2><span>I.</span> Personal details</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span>Full name</span>
+          <input formControlName="fullName" maxlength="100" />
+          <app-field-error [control]="form.controls.fullName" />
+        </label>
 
-      <label class="field">
-        <span>Email</span>
-        <input type="email" formControlName="email" />
-        <app-field-error [control]="form.controls.email" />
-      </label>
-
-      <label class="field">
-        <span>Job title</span>
-        <input formControlName="jobTitle" />
-        <app-field-error [control]="form.controls.jobTitle" />
-      </label>
-
-      <label class="field">
-        <span>Department</span>
-        <input formControlName="department" />
-        <app-field-error [control]="form.controls.department" />
-      </label>
-
-      <label class="field">
-        <span>Hire date</span>
-        <input type="date" formControlName="hireDate" [max]="maxHireDate" />
-        <app-field-error [control]="form.controls.hireDate" />
-      </label>
-
-      <label class="field">
-        <span>Base monthly salary</span>
-        <input type="number" formControlName="baseMonthlySalary" min="0.01" step="0.01" />
-        <app-field-error [control]="form.controls.baseMonthlySalary" />
-      </label>
-
-      <label class="field">
-        <span>Status</span>
-        <select formControlName="status">
-          @for (status of statuses; track status) {
-            <option [value]="status">{{ status }}</option>
-          }
-        </select>
-      </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" formControlName="email" />
+          <app-field-error [control]="form.controls.email" />
+        </label>
+      </div>
     </div>
 
-    @for (kind of ['allowances', 'deductions']; track kind) {
-      <fieldset class="pay-items" [formArrayName]="kind">
-        <legend>{{ kind === 'allowances' ? 'Monthly allowances' : 'Monthly deductions' }}</legend>
-        @for (item of payItems($any(kind)).controls; track item; let index = $index) {
-          <div class="pay-item" [formGroupName]="index">
-            <label class="field">
-              <span>Name</span>
-              <input formControlName="name" />
-              <app-field-error [control]="item.get('name')" />
-            </label>
-            <label class="field">
-              <span>Amount</span>
-              <input type="number" formControlName="amount" min="0.01" step="0.01" />
-              <app-field-error [control]="item.get('amount')" />
-            </label>
-            <button type="button" class="btn btn-small btn-danger" (click)="removePayItem($any(kind), index)">Remove</button>
-          </div>
-        } @empty {
-          <p class="muted">None.</p>
-        }
-        <button type="button" class="btn btn-small" (click)="addPayItem($any(kind))">Add</button>
-      </fieldset>
-    }
+    <div class="form-section">
+      <h2><span>II.</span> Employment</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span>Job title</span>
+          <input formControlName="jobTitle" />
+          <app-field-error [control]="form.controls.jobTitle" />
+        </label>
+
+        <label class="field">
+          <span>Department</span>
+          <input formControlName="department" />
+          <app-field-error [control]="form.controls.department" />
+        </label>
+
+        <label class="field">
+          <span>Hire date</span>
+          <input type="date" formControlName="hireDate" [max]="maxHireDate" />
+          <app-field-error [control]="form.controls.hireDate" />
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select formControlName="status">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2><span>III.</span> Monthly pay</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span>Base monthly salary</span>
+          <input type="number" class="figure" formControlName="baseMonthlySalary" min="0.01" step="0.01" />
+          <app-field-error [control]="form.controls.baseMonthlySalary" />
+        </label>
+      </div>
+
+      @for (kind of ['allowances', 'deductions']; track kind) {
+        <fieldset class="pay-items" [formArrayName]="kind">
+          <legend>{{ kind === 'allowances' ? 'Allowances (added to gross)' : 'Recurring deductions' }}</legend>
+          @for (item of payItems($any(kind)).controls; track item; let index = $index) {
+            <div class="pay-item" [formGroupName]="index">
+              <label class="field">
+                <span>Name</span>
+                <input formControlName="name" />
+                <app-field-error [control]="item.get('name')" />
+              </label>
+              <label class="field">
+                <span>Amount</span>
+                <input type="number" class="figure" formControlName="amount" min="0.01" step="0.01" />
+                <app-field-error [control]="item.get('amount')" />
+              </label>
+              <button type="button" class="link-action link-action--danger" (click)="removePayItem($any(kind), index)">Remove</button>
+            </div>
+          } @empty {
+            <p class="muted">None recorded.</p>
+          }
+          <button type="button" class="btn btn-small" (click)="addPayItem($any(kind))">+ Add {{ kind === 'allowances' ? 'allowance' : 'deduction' }}</button>
+        </fieldset>
+      }
+    </div>
 
     <div class="form-actions">
       <a class="btn" routerLink="/employees">Cancel</a>
-      <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save record' }}</button>
     </div>
   </form>
 </section>
