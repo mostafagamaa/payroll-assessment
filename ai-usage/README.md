@@ -10,6 +10,6 @@
 2. I answered: SQL Server, JWT authentication. For everything else I accepted its proposed defaults (Clean Architecture, strategy-based payroll rules, soft delete, plain SCSS, Docker + CI + Serilog + health check).
 3. It generated the solution layer by layer and ran the build, the unit tests, an API smoke test with curl, and a browser check of the Angular UI.
 
-**Transcript:** `transcript.md` in this folder (exported chat session).
+**Transcript:** [`transcript.md`](transcript.md) is the full chat session exported from Claude Code. Every prompt and answer is included; tool calls are summarised in one line each. The database password and host, the demo password and my e-mail address are redacted.
 
 **Skills, custom instructions, MCP servers:** none were project-specific. No `CLAUDE.md`, `AGENTS.md` or prompt files were used. Claude Code's built-in tools were used to edit files, run commands and drive the built-in browser for the UI check.
