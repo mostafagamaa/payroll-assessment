@@ -1,0 +1,298 @@
+$primary: #1d4ed8;
+$danger: #b91c1c;
+$border: #d1d5db;
+$muted: #6b7280;
+$surface: #ffffff;
+$background: #f3f4f6;
+$radius: 6px;
+
+@mixin focus-ring {
+  outline: 2px solid rgba($primary, 0.4);
+  outline-offset: 1px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #111827;
+  background: $background;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: $surface;
+  border-bottom: 1px solid $border;
+
+  .brand {
+    font-weight: 700;
+    color: $primary;
+  }
+
+  nav {
+    flex: 1;
+
+    a {
+      color: $muted;
+      text-decoration: none;
+
+      &.active {
+        color: $primary;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .user {
+    color: $muted;
+  }
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  &-narrow {
+    max-width: 760px;
+  }
+
+  &-login {
+    max-width: 380px;
+    padding-top: 4rem;
+
+    .card {
+      display: grid;
+      gap: 1rem;
+    }
+  }
+
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &-primary {
+    background: $primary;
+    border-color: $primary;
+    color: #fff;
+  }
+
+  &-danger {
+    color: $danger;
+    border-color: rgba($danger, 0.4);
+  }
+
+  &-small {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.875rem;
+  }
+}
+
+input,
+select {
+  padding: 0.5rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  font: inherit;
+
+  &:focus {
+    @include focus-ring;
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: $danger;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+
+  > span {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  &-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.field-error {
+  color: $danger;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.pay-items {
+  margin-top: 1.5rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  .pay-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid $border;
+  }
+
+  th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  .numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .actions {
+    white-space: nowrap;
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .empty {
+    text-align: center;
+    color: $muted;
+  }
+}
+
+.payslip {
+  .subtotal td {
+    font-weight: 600;
+  }
+
+  .total td {
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-top: 2px solid #111827;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  color: $muted;
+}
+
+.badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba($primary, 0.1);
+  color: $primary;
+  font-size: 0.8rem;
+
+  &-muted {
+    background: #e5e7eb;
+    color: $muted;
+  }
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: $radius;
+  margin: 1rem 0;
+
+  &-error {
+    background: rgba($danger, 0.08);
+    color: $danger;
+    border: 1px solid rgba($danger, 0.3);
+  }
+}
+
+.muted {
+  color: $muted;
+}
+
+.is-loading {
+  opacity: 0.6;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

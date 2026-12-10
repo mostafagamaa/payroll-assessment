@@ -1,0 +1,68 @@
+<section class="page">
+  <header class="page-header">
+    <h1>Employees</h1>
+    <a class="btn btn-primary" routerLink="/employees/new">New employee</a>
+  </header>
+
+  <form class="filters" [formGroup]="filters">
+    <input type="search" formControlName="search" placeholder="Search name, email or job title" aria-label="Search" />
+    <input type="text" formControlName="department" placeholder="Department" aria-label="Department" />
+    <select formControlName="status" aria-label="Status">
+      <option value="">All statuses</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </form>
+
+  @if (errorMessage(); as message) {
+    <div class="alert alert-error" role="alert">{{ message }}</div>
+  }
+
+  @if (result(); as page) {
+    <div class="table-wrapper" [class.is-loading]="loading()">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Job title</th>
+            <th>Department</th>
+            <th>Hire date</th>
+            <th class="numeric">Base salary</th>
+            <th>Status</th>
+            <th><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (employee of page.items; track employee.id) {
+            <tr>
+              <td>{{ employee.fullName }}</td>
+              <td>{{ employee.email }}</td>
+              <td>{{ employee.jobTitle }}</td>
+              <td>{{ employee.department }}</td>
+              <td>{{ employee.hireDate }}</td>
+              <td class="numeric">{{ employee.baseMonthlySalary | number: '1.2-2' }}</td>
+              <td><span class="badge" [class.badge-muted]="employee.status === 'Inactive'">{{ employee.status }}</span></td>
+              <td class="actions">
+                <a class="btn btn-small" [routerLink]="['/employees', employee.id, 'payslip']">Payslip</a>
+                <a class="btn btn-small" [routerLink]="['/employees', employee.id, 'edit']">Edit</a>
+                <button type="button" class="btn btn-small btn-danger" (click)="delete(employee)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="8" class="empty">No employees match your filters.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination" aria-label="Pagination">
+      <button type="button" class="btn btn-small" [disabled]="page.page <= 1" (click)="goToPage(page.page - 1)">Previous</button>
+      <span>Page {{ page.page }} of {{ page.totalPages || 1 }} · {{ page.totalCount }} employees</span>
+      <button type="button" class="btn btn-small" [disabled]="page.page >= page.totalPages" (click)="goToPage(page.page + 1)">Next</button>
+    </nav>
+  } @else if (loading()) {
+    <p>Loading…</p>
+  }
+</section>
